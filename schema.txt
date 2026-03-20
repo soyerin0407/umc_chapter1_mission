@@ -1,0 +1,44 @@
+CREATE TABLE User (
+  user_id INT AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(100) NOT NULL,
+  password VARCHAR(255) NOT NULL,
+  nickname VARCHAR(50) NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  status VARCHAR(20) NOT NULL
+);
+
+CREATE TABLE Region (
+  region_id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(50) NOT NULL,
+  description VARCHAR(255)
+);
+
+CREATE TABLE Store (
+  store_id INT AUTO_INCREMENT PRIMARY KEY,
+  region_id INT NOT NULL,
+  name VARCHAR(100) NOT NULL,
+  address VARCHAR(255),
+  description VARCHAR(255),
+  FOREIGN KEY (region_id) REFERENCES Region(region_id)
+);
+
+CREATE TABLE Mission (
+  mission_id INT AUTO_INCREMENT PRIMARY KEY,
+  store_id INT NOT NULL,
+  title VARCHAR(100) NOT NULL,
+  content TEXT,
+  point INT NOT NULL,
+  mission_type VARCHAR(30) NOT NULL,
+  is_active BOOLEAN NOT NULL,
+  FOREIGN KEY (store_id) REFERENCES Store(store_id)
+);
+
+CREATE TABLE UserMission (
+  user_mission_id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  mission_id INT NOT NULL,
+  status VARCHAR(20) NOT NULL,
+  completed_at DATETIME,
+  FOREIGN KEY (user_id) REFERENCES User(user_id),
+  FOREIGN KEY (mission_id) REFERENCES Mission(mission_id)
+);
